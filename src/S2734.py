@@ -4,8 +4,6 @@ class MyClass(object):
 
 
 
-if a != 2:        # Noncompliant
-    b >= 10    # Noncompliant
 
 
 
