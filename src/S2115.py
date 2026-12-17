@@ -1,5 +1,8 @@
+import os
 from mysql.connector import connection
-connection.MySQLConnection(host='localhost', user='sonarsource', password='passwort')  # Noncompliant
+
+password = os.getenv('DB_PASSWORD')
+connection.MySQLConnection(host='localhost', user='sonarsource', password=password)
 
 
 class MyClass(object):
