@@ -26,6 +26,4 @@ tmp_file = tempfile.TemporaryFile(mode="w+t")
 
 
 def fpn(a):
-  j = 10
   return i + a       # Noncompliant
-  j += 1             # this is never executed
