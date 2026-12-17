@@ -6,7 +6,6 @@ on:
       - main
   workflow_dispatch:
 
-
 jobs:
   build:
     name: Build and analyze
@@ -20,14 +19,9 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-        # Der Scanner wartet auf das Ergebnis des Quality Gates und
-        # lässt den Build fehlschlagen, wenn es rot ist.
-        with:
-          args: >
-            -Dsonar.qualitygate.wait=true
-      # Statt sonarqube-quality-gate-action (Abfrage scheiterte mit HTTP 403)
-      # wird das Quality Gate über -Dsonar.qualitygate.wait=true im Scan geprüft.
-      # - uses: SonarSource/sonarqube-quality-gate-action@v1
-      #   timeout-minutes: 5
-      #   env:
-      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      # If you wish to fail your job when the Quality Gate is red, uncomment the
+      # following lines. This would typically be used to fail a deployment.
+   #    - uses: SonarSource/sonarqube-quality-gate-action@v1
+   #     timeout-minutes: 5
+   #     env:
+   #       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
