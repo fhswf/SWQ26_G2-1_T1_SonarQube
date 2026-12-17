@@ -21,8 +21,8 @@ name = name
 
 import tempfile
 
-filename = tempfile.mktemp() # Noncompliant
-tmp_file = open(filename, "w+")
+tmp_file = tempfile.TemporaryFile(mode="w+t")
+
 
 
 
