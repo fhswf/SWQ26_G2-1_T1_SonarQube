@@ -19,12 +19,10 @@ def myfunc(param):
         print(param.test())  
 
     if param is not None:
-        pass
     else:
         print(param.test())  
 
     if param != None:
-        pass
     else:
         print(param.test())  
 
